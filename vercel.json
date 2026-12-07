@@ -1,4 +1,10 @@
 {
+  "redirects": [
+    { "source": "/participe", "destination": "/", "permanent": false },
+    { "source": "/participe/", "destination": "/", "permanent": false },
+    { "source": "/locais", "destination": "/", "permanent": false },
+    { "source": "/locais/", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/memoria", "destination": "/memoria.html" },
     { "source": "/memoria/", "destination": "/memoria.html" }

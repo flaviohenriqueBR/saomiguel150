@@ -1,0 +1,10 @@
+# Endereços curtos do site (Cloudflare Pages).
+# 302 = provisório. Quando a página própria existir (ex.: participe.html),
+# apague as linhas dela aqui.
+
+/participe        /    302
+/participe/       /    302
+/participe.html   /    302
+/locais           /    302
+/locais/          /    302
+/locais.html      /    302

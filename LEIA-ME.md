@@ -1,5 +1,8 @@
 # Site São Miguel 150+ | passo a passo
 
+> **Hospedagem:** o site agora vai para o **Cloudflare Pages** (veja "Mudar para o Cloudflare" no fim).
+> As partes 2, 3 e 6 abaixo são da época do Vercel e ficam só como referência.
+
 ## Parte 1. Colocar os arquivos no GitHub
 
 1. Extraia o zip: clique com o botão direito em `sao-miguel-150-final.zip` > **Extrair tudo**.
@@ -115,8 +118,8 @@ Bate-bola da memória, Você sabe onde é? e Ver outras lembranças.
   confete e convite para jogar.
 - **Desafiar alguém:** no fim do Você sabe onde é?, manda o placar com o link do app.
 - **Faixa "Veja o que outras pessoas lembraram"** (logo abaixo do botão): mostra as 6 lembranças mais novas da galeria.
-- **Galeria:** usa o Acervo de Memórias. Só aparecem as lembranças com
-  **Mostrar no app /memoria** marcado. O campo **Tema** cria os filtros (Festas, Família...).
+- **Galeria:** usa o Acervo de Memórias. Todas aparecem, menos as marcadas com
+  **Esconder do app /memoria**. O campo **Tema** cria os filtros (Festas, Família...).
 - **Saber de onde a pessoa veio (opcional):** use o link com `?de=` no final, ex.:
   `saomiguel150.com.br/memoria?de=Restaurante Sabor`. A mensagem do WhatsApp termina com
   "(Vim pelo QR Code: Restaurante Sabor)".
@@ -132,7 +135,42 @@ Bate-bola da memória, Você sabe onde é? e Ver outras lembranças.
 - **Respostas do Bate-bola para a equipe:** abra `saomiguel150.com.br/moderar.html`, digite a senha e
   veja todas as respostas, esconda as que não devem aparecer e baixe a planilha. Respostas com
   palavrão já chegam escondidas.
-  Para criar a senha: no Vercel, **Settings > Environment Variables > Add**, nome `BATEBOLA_SENHA`,
-  valor = a senha que a equipe vai usar. Depois, **Deployments > ... > Redeploy**.
+  Para criar a senha: no Cloudflare, no projeto do site, **Settings > Variables and Secrets > Add**,
+  nome `BATEBOLA_SENHA`, valor = a senha que a equipe vai usar. Depois, faça um novo deploy.
   O Bate-bola usa o mesmo banco das curtidas (Parte 3): sem ele, o jogo funciona, mas não guarda
   nem mostra respostas de outras pessoas.
+
+
+---
+
+## Mudar para o Cloudflare
+
+O painel (Pages CMS) continua igual: ele grava no GitHub, e o Cloudflare publica a cada mudança.
+As lembranças já cadastradas estão no GitHub (`dados/lembrancas.json` e pasta `midia`), não no Vercel.
+
+1. **Subir o código novo** (tem a pasta `functions`, que faz curtidas e Bate-bola rodarem no Cloudflare).
+2. **Cloudflare > Add a domain:** `saomiguel150.com.br`, plano Free. Anote os 2 servidores DNS (nameservers).
+3. **Registro.br:** no domínio, **Alterar servidores DNS** e cole os 2 do Cloudflare. Pode levar algumas horas.
+4. **Workers & Pages > Create > aba Pages > Import an existing Git repository:** repositório `saomiguel150`,
+   branch `main`, Framework preset **None**, Build command `exit 0`, Build output directory `/`.
+5. **Settings > Variables and Secrets** (tipo Secret): `KV_REST_API_URL` e `KV_REST_API_TOKEN`
+   (copie do Vercel: Storage > banco > aba .env.local) e `BATEBOLA_SENHA`. Depois, novo deploy.
+6. **Custom domains:** antes, apague no DNS do Cloudflare os registros que apontam para o Vercel
+   (A `216.198.79.1` e CNAME `www`). Depois adicione `www.saomiguel150.com.br` e `saomiguel150.com.br`.
+7. **Vercel:** tire os domínios do projeto. **Não apague o banco (Storage)**: as curtidas e as
+   respostas do Bate-bola estão nele.
+
+### E-mail com o domínio (Email Routing)
+
+No Cloudflare, no domínio: **Email > Email Routing > Get started**. Crie o endereço (ex.: `contato@`),
+escolha o Gmail de destino, confirme pelo e-mail que chega no Gmail e aceite os registros que o
+Cloudflare adiciona. Para **responder** como esse endereço pelo Gmail: Gmail > Configurações > Contas >
+**Enviar e-mail como**, servidor `smtp.gmail.com`, porta 587, usuário = seu Gmail, senha = uma
+**senha de app** do Google.
+
+## Endereços curtos (/participe, /locais)
+
+Ficam no arquivo `_redirects`, na raiz do site. Hoje `/participe` e `/locais` levam para a
+página inicial (302 = provisório). Quando a página própria existir (ex.: `participe.html`),
+apague as linhas dela no `_redirects`. Para criar outro endereço curto, acrescente uma linha:
+`/novo-endereco   /pagina-de-destino   302`.
