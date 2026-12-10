@@ -40,13 +40,14 @@
       "curiosidade": "No cruzamento da Rua Chico Otaviano com a Rua Dr. José Torquato, funcionava antigamente o escritório de Alfredo Fernandes. Hoje, ali está a loja de cosméticos Salutaris. Ao lado, um casarão preserva sua fachada original até os dias atuais."
     },
     {
-      "foto": "/midia/onde-e-exemplo-2.webp",
-      "lugar": "Igreja Matriz",
+      "foto": "/midia/2.jpg",
+      "fotoHoje": "/midia/2-1.png",
+      "lugar": "\"Brodway\" de São Miguel",
       "outras": [
         "Antiga estação",
         "Escola estadual"
       ],
-      "curiosidade": "Texto de exemplo. Troque no painel por uma curiosidade curta e validada sobre o lugar."
+      "curiosidade": "A tradicional procissão de São Miguel Arcanjo passando pela Rua Dep. Hesiquio Fernandes, conhecida como Broadway. Ao fundo, do lado direito, é possível observar um casarão que ainda marca a paisagem da rua."
     },
     {
       "foto": "/midia/onde-e-exemplo-3.webp",
