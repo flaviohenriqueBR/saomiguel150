@@ -50,31 +50,34 @@
       "curiosidade": "A tradicional procissão de São Miguel Arcanjo passando pela Rua Dep. Hesiquio Fernandes, conhecida como Broadway. Ao fundo, do lado direito, é possível observar um casarão que ainda marca a paisagem da rua."
     },
     {
-      "foto": "/midia/onde-e-exemplo-3.webp",
-      "lugar": "Praça da Matriz",
+      "foto": "/midia/3.jpg",
+      "fotoHoje": "/midia/3-1.png",
+      "lugar": "Onde hoje fica a Biblioteca Municipal",
       "outras": [
         "Açude",
-        "Feira livre"
+        "Praça 7 de Setembro"
       ],
-      "curiosidade": "Texto de exemplo. Troque no painel por uma curiosidade curta e validada sobre o lugar."
+      "curiosidade": "Raimundo Fagner e amigos na antiga praça da cidade, localizada onde hoje funcionam a Biblioteca e a Secretaria Municipal de Educação. Ao fundo, à direita, aparece a casa de Seu Miguel Flor."
     },
     {
-      "foto": "/midia/onde-e-exemplo-4.webp",
-      "lugar": "Mercado público",
+      "foto": "/midia/4.jpg",
+      "fotoHoje": "/midia/4-1.png",
+      "lugar": "Do alto do Alto de Santa Teresa",
       "outras": [
-        "Igreja Matriz",
-        "Rua Grande"
+        "De cima do Sabino Leite",
+        "Próximo de onde hoje fica o Torquatão"
       ],
-      "curiosidade": "Texto de exemplo. Troque no painel por uma curiosidade curta e validada sobre o lugar."
+      "curiosidade": "Vista panorâmica da cidade. Acredita-se que a fotografia tenha sido feita a partir do local onde hoje fica o Alto de Santa Teresa."
     },
     {
-      "foto": "/midia/onde-e-exemplo-5.webp",
-      "lugar": "Feira livre",
+      "foto": "/midia/5.jpeg",
+      "fotoHoje": "/midia/5-1.png",
+      "lugar": "Praça Mons. José Aires",
       "outras": [
-        "Praça da Matriz",
-        "Antiga estação"
+        "Pátio do Forró",
+        "Cemitério Novo"
       ],
-      "curiosidade": "Texto de exemplo. Troque no painel por uma curiosidade curta e validada sobre o lugar."
+      "curiosidade": "Fotografia de aproximadamente 1976, compartilhada por Maria Augusta, que ajudou a construir este acervo. Na imagem, seu pai, Pedro Higino, aparece tocando violão na praça que hoje conhecemos como Mons. José Aires, em frente à Igreja Matriz. Ao fundo, aparecem as antigas casas de calçada alta, na lateral da praça, que se estendem até o Parque da Lagoa."
     }
   ]
 }
