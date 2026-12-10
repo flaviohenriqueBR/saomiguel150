@@ -45,11 +45,13 @@
   "parceiros": [
     {
       "nome": "Brisanet",
-      "logo": "/midia/logo-brisa-laranja-1-1.png"
+      "logo": "/midia/logo-brisa-laranja-1-1.png",
+      "link": "https://www.brisanet.com.br/"
     },
     {
       "nome": "Prefeitura de São Miguel",
-      "logo": "/midia/logo-prefeitura-sao-miguel-cor-fundo-claro.png"
+      "logo": "/midia/logo-prefeitura-sao-miguel-cor-fundo-claro.png",
+      "link": "https://saomiguel.rn.gov.br/"
     }
   ]
 }
