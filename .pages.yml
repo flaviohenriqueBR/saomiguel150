@@ -149,6 +149,10 @@ content:
         type: string
         list: true
         description: "Uma por linha. O jogo mostra uma por vez, sorteada. Mudar o texto de uma pergunta começa uma lista de respostas nova para ela."
+      - name: creditos
+        label: "Você sabe onde é?: créditos do acervo"
+        type: text
+        description: "Aparece embaixo das fotos do jogo e no resultado. Ex.: Fotos do acervo organizado por Maria Souza e pela Biblioteca Municipal."
       - name: lugares
         label: "Você sabe onde é? (lugares)"
         type: object
@@ -156,9 +160,17 @@ content:
         description: "Cada partida sorteia 5 lugares desta lista. Pode cadastrar mais de 5."
         fields:
           - name: foto
-            label: Foto do lugar
+            label: Foto antiga (a da pergunta)
             type: image
             required: true
+          - name: fotoHoje
+            label: Foto de hoje (opcional)
+            type: image
+            description: "Aparece depois da resposta, com os botões Antes e Hoje para comparar. De preferência no mesmo ângulo da antiga."
+          - name: credito
+            label: Crédito das fotos deste lugar (opcional)
+            type: string
+            description: "Ex.: Foto antiga: acervo da família Silva · Hoje: João Pereira. Se ficar vazio, aparece o crédito geral do jogo."
           - name: lugar
             label: Nome certo
             type: string

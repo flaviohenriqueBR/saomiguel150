@@ -487,3 +487,16 @@ button.botao-enviar { border: 0; cursor: pointer; font-family: inherit; margin-t
 .bb-lembranca b { color: var(--memoria); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .bb-lembranca b { color: #F4978E; } }
 .cartao-unico .bolha-minha { width: fit-content; margin-left: auto; }
+
+/* ---------- Você sabe onde é?: antes e hoje, créditos ---------- */
+.jogo-foto img { position: absolute; inset: 0; }
+.foto-hoje { opacity: 0; transition: opacity 700ms ease; }
+.jogo-foto.mostra-hoje .foto-hoje { opacity: 1; }
+.foto-selo, .antes-hoje { position: absolute; left: .75rem; bottom: .75rem; z-index: 2; }
+.foto-selo { padding: .25rem .7rem; border-radius: 999px; background: rgba(20, 16, 12, .62); color: #fff; font-size: .78rem; font-weight: 600; }
+.antes-hoje { display: flex; padding: 3px; border-radius: 999px; background: rgba(20, 16, 12, .62); animation: entrar var(--vel) ease-out; }
+.antes-hoje button { min-height: 36px; padding: 0 .95rem; border: 0; border-radius: 999px; background: transparent; color: #fff; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.antes-hoje button[aria-pressed="true"] { background: #fff; color: #2C2925; }
+.jogo-credito { margin: .45rem .25rem 0; font-size: .75rem; color: var(--texto-2); }
+.jogo-creditos { margin: 1.5rem auto 0; max-width: 26rem; font-size: .8rem; color: var(--texto-2); }
+.jogo-foto { scroll-margin-top: 5.5rem; }

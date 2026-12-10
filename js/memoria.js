@@ -357,8 +357,14 @@
     var opcoes = embaralhar([r.lugar].concat((r.outras || []).filter(function (o) { return String(o || '').trim(); }).slice(0, 2)));
     $('[data-oe-conta]').textContent = (oe.i + 1) + ' de ' + n;
     segmentos($('[data-oe-progresso]'), n, oe.i);
+    var credito = String(r.credito || CFG.creditos || '').trim();
     $('[data-oe-jogo]').innerHTML =
-      '<div class="jogo-foto"><img src="' + esc(SM.url(r.foto)) + '" alt="Foto de um lugar de São Miguel"></div>' +
+      '<div class="jogo-foto" data-jogo-foto>' +
+        '<img class="foto-antes" src="' + esc(SM.url(r.foto)) + '" alt="Foto de um lugar de São Miguel">' +
+        (r.fotoHoje ? '<img class="foto-hoje" src="' + esc(SM.url(r.fotoHoje)) + '" alt="O mesmo lugar hoje">' +
+          '<span class="foto-selo" data-selo>Antes</span>' : '') +
+      '</div>' +
+      (credito ? '<p class="jogo-credito">' + esc(credito) + '</p>' : '') +
       '<h2 class="jogo-pergunta">Você sabe onde é?</h2>' +
       '<div class="opcoes" data-opcoes>' + opcoes.map(function (o) {
         return '<button class="opcao" type="button" data-opcao="' + esc(o) + '"><span>' + esc(o) + '</span></button>';
@@ -366,6 +372,7 @@
       '<div data-retorno></div>';
     var prox = oe.rodadas[oe.i + 1];
     if (prox) { var img = new Image(); img.src = SM.url(prox.foto); }
+    if (r.fotoHoje) { var hoje = new Image(); hoje.src = SM.url(r.fotoHoje); }
     window.scrollTo(0, 0);
   }
   function responder(botao) {
@@ -386,13 +393,34 @@
       else b.classList.add('apagada');
     });
     segmentos($('[data-oe-progresso]'), oe.rodadas.length, oe.i + 1);
+    if (r.fotoHoje) revelarHoje();
     var ultima = oe.i === oe.rodadas.length - 1;
     var ret = $('[data-retorno]');
     ret.innerHTML = '<div class="retorno" role="status"><strong>' + (acertou ? 'Acertou!' : 'Quase! É ' + esc(r.lugar) + '.') + '</strong>' +
       (r.curiosidade ? '<p>' + esc(r.curiosidade) + '</p>' : '') + '</div>' +
       '<div class="fim-acoes" style="margin-top:1rem"><button class="botao botao-escuro" type="button" data-oe-seguir>' + (ultima ? 'Ver meu resultado' : 'Próximo lugar') + '</button></div>';
-    setTimeout(function () { ret.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
+    /* com foto de hoje, a tela fica na foto para mostrar a troca; sem ela, desce até a resposta */
+    if (r.fotoHoje) setTimeout(function () { $('[data-jogo-foto]').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+    else setTimeout(function () { ret.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
   }
+  /* Depois da resposta: mostra o lugar hoje, com botões Antes / Hoje para comparar */
+  function revelarHoje() {
+    var foto = $('[data-jogo-foto]');
+    var selo = $('[data-selo]', foto);
+    if (selo) selo.outerHTML = '<div class="antes-hoje" role="group" aria-label="Comparar fotos">' +
+      '<button type="button" data-ver="antes" aria-pressed="true">Antes</button>' +
+      '<button type="button" data-ver="hoje" aria-pressed="false">Hoje</button></div>';
+    var ver = function (qual) {
+      foto.classList.toggle('mostra-hoje', qual === 'hoje');
+      $$('[data-ver]', foto).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ver') === qual)); });
+    };
+    foto.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ver]');
+      if (b) ver(b.getAttribute('data-ver'));
+    });
+    setTimeout(function () { ver('hoje'); }, 700);
+  }
+
   function resultado() {
     var n = oe.rodadas.length, a = oe.acertos;
     var frase = a === n ? 'Você conhece cada canto de São Miguel!' :
@@ -411,7 +439,9 @@
       '<div class="fim-acoes">' + botaoEscrever('Escrever minha lembrança') +
       '<button class="botao botao-escuro" type="button" data-oe-desafiar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l4-4 4 4M12 3v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Desafiar alguém</button>' +
       '<button class="botao botao-leve" type="button" data-oe-denovo>Jogar de novo</button>' +
-      '<a class="link-simples" href="#">Voltar ao início</a></div></div>';
+      '<a class="link-simples" href="#">Voltar ao início</a></div>' +
+      (String(CFG.creditos || '').trim() ? '<p class="jogo-creditos">' + esc(String(CFG.creditos).trim()) + '</p>' : '') +
+      '</div>';
     SM.externos($('[data-oe-jogo]'));
     window.scrollTo(0, 0);
     if (a > 0) setTimeout(function () { confete(innerWidth / 2, innerHeight * 0.28, a === n ? 160 : 90); }, 250);

@@ -108,7 +108,9 @@ Página de celular para o QR Code: botão grande para enviar a lembrança pelo W
 Bate-bola da memória, Você sabe onde é? e Ver outras lembranças.
 
 - **Textos, perguntas e lugares do jogo:** no painel, em **App /memoria (mesas)**.
-  No jogo, cada lugar tem foto, nome certo, duas opções erradas e uma curiosidade.
+  No jogo, cada lugar tem foto antiga, nome certo, duas opções erradas e uma curiosidade.
+  Opcional: **Foto de hoje** (aparece depois da resposta, com os botões Antes e Hoje) e um
+  **crédito** próprio. O campo **créditos do acervo** aparece embaixo das fotos e no resultado.
   Cada partida sorteia 5 lugares (pode cadastrar mais).
 - **Lembrançômetro:** em **App /memoria (mesas) > Lembrançômetro**, atualize o número de lembranças
   recebidas no WhatsApp algumas vezes por dia. Com 0, o contador some.
