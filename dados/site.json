@@ -2,9 +2,7 @@
   "contato": {
     "whatsapp": "5584991454401",
     "endereco": "saomiguel150.com.br",
-    "comunidade": "",
     "instagram": "saomigueldagente",
-    "email": "",
     "site": "https://agendadagente.com"
   },
   "destaque": {
@@ -13,7 +11,7 @@
     "texto": "Uma foto antiga, um causo de família, a lembrança de um lugar. Mande a sua memória pelo WhatsApp e ajude a contar os 150 anos da cidade.",
     "botao": "Enviar minha lembrança",
     "mensagem": "Oi! Quero enviar uma lembrança para o São Miguel 150+.",
-    "imagem": "/assets/lago.jpg",
+    "imagem": "/midia/exemplo-acude.webp",
     "cor": "#7CC7E4",
     "tema": "escuro"
   },
@@ -44,5 +42,14 @@
     }
   },
   "apresentacao": "/midia/sao-miguel-150-apresentacao.pdf",
-  "parceiros": []
+  "parceiros": [
+    {
+      "nome": "Brisanet",
+      "logo": "/midia/logo-brisa-laranja-1-1.png"
+    },
+    {
+      "nome": "Prefeitura de São Miguel",
+      "logo": "/midia/logo-prefeitura-sao-miguel-cor-fundo-claro.png"
+    }
+  ]
 }
