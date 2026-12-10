@@ -1,5 +1,16 @@
 [
-  { "nome": "Deise Louise", "foto": "/midia/membro-deise-louise.webp", "funcao": "", "bio": "", "instagram": "" },
-  { "nome": "Nara Jordana", "foto": "/midia/membro-nara-jordana.webp", "funcao": "", "bio": "", "instagram": "" },
-  { "nome": "Flávio Henrique", "foto": "/midia/membro-flavio-henrique.webp", "funcao": "", "bio": "", "instagram": "" }
+  {
+    "nome": "Deise Louise",
+    "foto": "/midia/membro-deise-louise.webp"
+  },
+  {
+    "nome": "Nara Jordana",
+    "foto": "/midia/membro-nara-jordana.webp",
+    "bio": "Advogada, formada em Direito pela Universidade Potiguar (UnP), especialista em Direito do Trabalho e Técnica em Administração. Possui sólida experiência em escritórios de advocacia e em instituições públicas, como a Secretaria de Educação do Estado do  Rio Grande do Norte e o Tribunal de Justiça.",
+    "instagram": "nara_jordana"
+  },
+  {
+    "nome": "Flávio Henrique",
+    "foto": "/midia/membro-flavio-henrique.webp"
+  }
 ]
