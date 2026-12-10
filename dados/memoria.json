@@ -27,15 +27,17 @@
     "Do que você mais sente falta quando está longe?",
     "Em que escola você estudou?"
   ],
+  "creditos": "As fotos antigas são do acervo organizado por Maria Augusta e Isaac Maia",
   "lugares": [
     {
-      "foto": "/midia/onde-e-exemplo-1.webp",
-      "lugar": "Açude",
+      "foto": "/midia/1.jpg",
+      "fotoHoje": "/midia/1-1.png",
+      "lugar": "Próximo ao Banco do Brasil",
       "outras": [
         "Praça da Matriz",
         "Mercado público"
       ],
-      "curiosidade": "Texto de exemplo. Troque no painel por uma curiosidade curta e validada sobre o lugar."
+      "curiosidade": "No cruzamento da Rua Chico Otaviano com a Rua Dr. José Torquato, funcionava antigamente o escritório de Alfredo Fernandes. Hoje, ali está a loja de cosméticos Salutaris. Ao lado, um casarão preserva sua fachada original até os dias atuais."
     },
     {
       "foto": "/midia/onde-e-exemplo-2.webp",
