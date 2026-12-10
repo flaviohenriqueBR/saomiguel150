@@ -63,10 +63,10 @@ content:
         label: Tema
         type: string
         description: "Opcional. Uma palavra que agrupa a lembrança no app /memoria. Ex.: Festas, Infância, Família, Lugares"
-      - name: app
-        label: Mostrar no app /memoria
+      - name: ocultarApp
+        label: Esconder do app /memoria
         type: boolean
-        description: "Marque só as lembranças autorizadas para aparecer em Ver outras lembranças, no app das mesas."
+        description: "Toda lembrança do Acervo aparece no app das mesas. Marque só se esta NÃO deve aparecer lá."
       - name: id
         label: Código da lembrança
         type: uuid

@@ -1,7 +1,7 @@
 /* =====================================================================
    SÃO MIGUEL 150+  |  APP /memoria (QR Code nas mesas)
    Conteúdo editável no painel: "App /memoria (mesas)" e, para a galeria,
-   as lembranças do Acervo marcadas com "Mostrar no app /memoria".
+   as lembranças do Acervo (todas, menos as marcadas "Esconder do app /memoria").
    ===================================================================== */
 (function () {
   'use strict';
@@ -607,7 +607,8 @@
     PERGUNTAS = (CFG.perguntas || []).map(function (p) { return String(p || '').trim(); }).filter(Boolean);
     LUGARES = CFG.lugares || [];
     LEMBRANCAS = (d.lembrancas || []).map(function (l, i) { l._id = idDe(l, i); return l; })
-      .filter(function (l) { return l.app === true && (l.relato || l.foto); }).reverse();
+      /* todas as lembranças do Acervo aparecem, menos as marcadas "Esconder do app /memoria" */
+      .filter(function (l) { return l.ocultarApp !== true && l.app !== false && (l.relato || l.foto); }).reverse();
     montarInicio();
     montarFormulario();
     $('[data-qtd-perguntas]').textContent = 'Responda e veja as outras';
