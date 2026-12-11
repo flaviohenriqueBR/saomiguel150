@@ -150,6 +150,48 @@
     setTimeout(ir, 400);
   }
 
+  /* Convite para o app de memórias (/memoria): aparece uma vez por dia na página inicial.
+     Editável no painel: Configurações do site > Convite para o app de memórias. */
+  function montarConvite(c) {
+    c = c || {};
+    if (c.desligar === true) return;
+    if (location.hash && location.hash.length > 1) return; /* chegou por um link para uma seção */
+    if (/\/memoria/.test(document.referrer || '')) return;  /* acabou de vir do app */
+    var hoje = new Date().toISOString().slice(0, 10);
+    try { if (localStorage.getItem('sm150-convite') === hoje) return; } catch (e) { /* ignora */ }
+
+    var link = String(c.link || 'memoria.html').trim();
+    var imagem = c.imagem ? SM.url(c.imagem) : 'assets/lago.jpg';
+    var d = document.createElement('dialog');
+    d.className = 'convite';
+    d.setAttribute('aria-labelledby', 'convite-titulo');
+    d.innerHTML =
+      '<button class="convite-fechar" type="button" data-fechar aria-label="Fechar">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<img class="convite-foto" src="' + SM.esc(imagem) + '" alt="">' +
+      '<div class="convite-corpo">' +
+        '<p class="convite-rotulo">' + SM.esc(c.rotulo || 'São Miguel 150+') + '</p>' +
+        '<h2 id="convite-titulo" tabindex="-1" autofocus>' + SM.esc(c.titulo || 'Qual lembrança de São Miguel vive em você?') + '</h2>' +
+        '<p>' + SM.esc(c.texto || 'Conte a sua lembrança e brinque com a memória da cidade, com jogo de fotos e perguntas.') + '</p>' +
+        '<a class="botao botao-vermelho" href="' + SM.esc(link) + '">' + SM.esc(c.botao || 'Quero participar') + '</a>' +
+        '<button class="convite-depois" type="button" data-fechar>Agora não</button>' +
+      '</div>';
+    document.body.appendChild(d);
+    var fechar = function () { d.close(); };
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('[data-fechar]')) fechar();
+    });
+    d.addEventListener('close', function () {
+      try { localStorage.setItem('sm150-convite', hoje); } catch (e) { /* ignora */ }
+    });
+    d.querySelector('a').addEventListener('click', function () {
+      try { localStorage.setItem('sm150-convite', hoje); } catch (e) { /* ignora */ }
+    });
+    setTimeout(function () {
+      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    }, 1200);
+  }
+
   SM.carregar(['agenda', 'lembrancas', 'membros']).then(function (d) {
     SM.agenda = d.agenda || [];
     montarDestaque(d.site.destaque);
@@ -160,5 +202,6 @@
     montarApoio(d.site);
     SM.externos();
     irParaAncora();
+    montarConvite(d.site.convite);
   });
 })();

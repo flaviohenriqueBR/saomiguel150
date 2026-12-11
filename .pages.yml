@@ -486,6 +486,37 @@ content:
               - name: resumo
                 label: Resumo
                 type: text
+      - name: convite
+        label: Convite para o app de memórias (página inicial)
+        type: object
+        description: "Janela que aparece uma vez por dia na página inicial, levando para o app /memoria."
+        fields:
+          - name: desligar
+            label: Desligar o convite
+            type: boolean
+            description: Marque para o convite parar de aparecer.
+          - name: rotulo
+            label: Etiqueta
+            type: string
+            description: "Ex.: São Miguel 150+"
+          - name: titulo
+            label: Título
+            type: string
+            description: "Ex.: Qual lembrança de São Miguel vive em você?"
+          - name: texto
+            label: Texto
+            type: text
+          - name: botao
+            label: Texto do botão
+            type: string
+            description: "Ex.: Quero participar"
+          - name: link
+            label: Para onde o botão leva
+            type: string
+            description: "Ex.: memoria.html (o app das mesas)"
+          - name: imagem
+            label: Imagem
+            type: image
       - name: apresentacao
         label: Apresentação para apoiadores (PDF)
         type: file

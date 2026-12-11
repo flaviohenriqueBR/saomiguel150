@@ -176,3 +176,9 @@ Ficam no arquivo `_redirects`, na raiz do site. Hoje `/participe` e `/locais` le
 página inicial (302 = provisório). Quando a página própria existir (ex.: `participe.html`),
 apague as linhas dela no `_redirects`. Para criar outro endereço curto, acrescente uma linha:
 `/novo-endereco   /pagina-de-destino   302`.
+
+## Convite para o app de memórias (página inicial)
+
+Uma janela aparece na página inicial (uma vez por dia para cada pessoa) levando para o `/memoria`.
+Edite em **Configurações do site > Convite para o app de memórias**: título, texto, botão, imagem e
+para onde o botão leva. Para parar de mostrar, marque **Desligar o convite**.

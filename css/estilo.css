@@ -767,3 +767,26 @@ button { font: inherit; color: inherit; }
 .lembranca-foto .lembranca-relato.recolhido { -webkit-line-clamp: 6; line-clamp: 6; }
 .ler-mais { display: inline-block; align-self: flex-start; margin: .45rem 0 0; padding: .3rem 0; border: 0; background: none; cursor: pointer; font: 700 .92rem/1.2 var(--fonte); color: var(--memoria-tx); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .lembranca-texto .ler-mais { margin-left: .4rem; }
+
+/* ---------- Convite para o app de memórias (página inicial) ---------- */
+.convite { width: min(440px, calc(100% - 1.5rem)); padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: var(--superficie); color: var(--texto); box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.convite::backdrop { background: rgba(28, 26, 23, .6); }
+.convite[open] { animation: convite-entrar .35s cubic-bezier(.2, .8, .25, 1); }
+@keyframes convite-entrar { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.convite-foto { display: block; width: 100%; height: 170px; object-fit: cover; }
+.convite-corpo { display: grid; gap: .6rem; padding: 1.3rem 1.4rem 1.2rem; text-align: center; }
+.convite-rotulo { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--memoria-tx); }
+.convite h2 { margin: 0; font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
+.convite-corpo > p:not(.convite-rotulo) { margin: 0 0 .4rem; color: var(--texto-2); }
+.convite .botao { width: 100%; justify-content: center; }
+.convite-depois { padding: .5rem; border: 0; background: none; color: var(--texto-2); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.convite-fechar { position: absolute; top: .7rem; right: .7rem; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(20, 16, 12, .55); color: #fff; cursor: pointer; }
+.convite-fechar svg { width: 20px; height: 20px; }
+@media (max-width: 560px) {
+  .convite { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; }
+  .convite[open] { animation-name: convite-subir; }
+  .convite-corpo { padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); }
+}
+@keyframes convite-subir { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .convite[open] { animation: none; } }
+.convite h2:focus { outline: none; }
