@@ -500,3 +500,17 @@ button.botao-enviar { border: 0; cursor: pointer; font-family: inherit; margin-t
 .jogo-credito { margin: .45rem .25rem 0; font-size: .75rem; color: var(--texto-2); }
 .jogo-creditos { margin: 1.5rem auto 0; max-width: 26rem; font-size: .8rem; color: var(--texto-2); }
 .jogo-foto { scroll-margin-top: 5.5rem; }
+
+/* ---------- Várias fotos numa lembrança: carrossel e selo ---------- */
+.carrossel { position: relative; width: 100%; }
+.carrossel-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carrossel-trilho::-webkit-scrollbar { display: none; }
+.carrossel-trilho > img { flex: 0 0 100%; width: 100%; scroll-snap-align: center; object-fit: contain; }
+.carrossel-conta { position: absolute; top: .7rem; left: .7rem; padding: .15rem .6rem; border-radius: 999px; background: rgba(20, 16, 12, .6); color: #fff; font-size: .78rem; font-weight: 600; }
+.carrossel-pontos { display: flex; justify-content: center; gap: .45rem; padding: .6rem 0; }
+.carrossel-pontos button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(128, 120, 110, .45); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+.carrossel-pontos button[aria-current="true"] { background: #B02E26; transform: scale(1.25); }
+.fotos-qtd { position: absolute; top: .55rem; right: .55rem; z-index: 2; display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(20, 16, 12, .62); color: #fff; font-size: .78rem; font-weight: 600; line-height: 1.6; }
+.fotos-qtd svg { width: 14px; height: 14px; }
+.card, .mini { position: relative; }
+.historia-foto .carrossel-trilho > img { max-height: 70vh; background: #111; }

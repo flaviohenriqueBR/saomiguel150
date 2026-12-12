@@ -29,6 +29,49 @@
   /* Caminhos salvos pelo painel começam com "/"; o site usa caminhos relativos */
   SM.url = function (p) { p = String(p || '').trim(); return /^https?:|^mailto:|^#/.test(p) ? p : p.replace(/^\/+/, ''); };
 
+  /* ---------- Fotos de uma lembrança: a principal + as do campo "Mais fotos" ---------- */
+  SM.fotosDe = function (l) {
+    var lista = [l && l.foto].concat(l && Array.isArray(l.fotos) ? l.fotos : []), vistos = {};
+    return lista.map(function (f) { return String((f && f.src) || f || '').trim(); })
+      .filter(function (f) { if (!f || vistos[f]) return false; vistos[f] = 1; return true; });
+  };
+  /* Selo "3 fotos" para os cards */
+  SM.seloFotos = function (n) {
+    if (n < 2) return '';
+    return '<span class="fotos-qtd" aria-label="' + n + ' fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 21H5.5A2.5 2.5 0 0 1 3 18.5V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + n + '</span>';
+  };
+  /* Carrossel: as fotos lado a lado, arrastando com o dedo; as bolinhas mostram qual está na tela */
+  SM.carrossel = function (fotos, alt) {
+    if (fotos.length < 2) return '<img src="' + SM.esc(SM.url(fotos[0])) + '" alt="' + SM.esc(alt) + '">';
+    return '<div class="carrossel" data-carrossel>' +
+      '<div class="carrossel-trilho" tabindex="0" aria-label="' + fotos.length + ' fotos. Arraste para o lado para ver todas.">' +
+      fotos.map(function (f, i) {
+        return '<img src="' + SM.esc(SM.url(f)) + '" alt="' + SM.esc(alt + ' (foto ' + (i + 1) + ' de ' + fotos.length + ')') + '"' + (i ? ' loading="lazy"' : '') + '>';
+      }).join('') + '</div>' +
+      '<span class="carrossel-conta" aria-hidden="true">1/' + fotos.length + '</span>' +
+      '<div class="carrossel-pontos">' + fotos.map(function (f, i) {
+        return '<button type="button" data-ir="' + i + '" aria-label="Ver foto ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>';
+      }).join('') + '</div></div>';
+  };
+  SM.ligarCarrossel = function (raiz) {
+    (raiz || document).querySelectorAll('[data-carrossel]:not([data-ligado])').forEach(function (c) {
+      c.setAttribute('data-ligado', '');
+      var trilho = c.querySelector('.carrossel-trilho'), pontos = c.querySelectorAll('[data-ir]'), conta = c.querySelector('.carrossel-conta');
+      var marcar = function () {
+        var i = Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth));
+        pontos.forEach(function (p, k) { if (k === i) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
+        conta.textContent = (i + 1) + '/' + pontos.length;
+      };
+      trilho.addEventListener('scroll', function () { window.requestAnimationFrame(marcar); }, { passive: true });
+      c.addEventListener('click', function (e) {
+        var p = e.target.closest('[data-ir]');
+        if (!p) return;
+        e.stopPropagation();
+        trilho.scrollTo({ left: Number(p.getAttribute('data-ir')) * trilho.clientWidth, behavior: 'smooth' });
+      });
+    });
+  };
+
   /* ---------- Datas ('AAAA-MM' ou 'AAAA-MM-DD') ---------- */
   function partes(txt) { var p = String(txt || '').split('-').map(Number); return { a: p[0] || 0, m: p[1] || 1, d: p[2] || 0 }; }
   SM.partes = partes;

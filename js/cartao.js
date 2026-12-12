@@ -120,10 +120,11 @@
     var F = FORMATOS[formato] || FORMATOS.stories;
     var st = formato === 'stories';
     var W = F.w, H = F.h, M = st ? 84 : 72;
-    var foto = l.tipo === 'foto' && l.foto ? SM.url(l.foto) : '';
-    return Promise.all([fontes(), carregar('assets/logo-150-branco.webp').catch(function () { return null; }), foto ? carregar(foto).catch(function () { return null; }) : null])
+    var fotos = l.tipo === 'foto' ? SM.fotosDe(l) : [];
+    return Promise.all([fontes(), carregar('assets/logo-150-branco.webp').catch(function () { return null; }),
+      Promise.all(fotos.slice(0, 3).map(function (f) { return carregar(SM.url(f)).catch(function () { return null; }); }))])
       .then(function (res) {
-        var logo = res[1], img = res[2];
+        var logo = res[1], imgs = res[2].filter(Boolean);
         var cv = document.createElement('canvas');
         cv.width = W; cv.height = H;
         var ctx = cv.getContext('2d');
@@ -165,41 +166,82 @@
         var conteudoFim = base - autorH - (st ? 50 : 34);
         var largura = W - 2 * M;
 
-        if (img) {
-          /* Foto em moldura branca, com legenda embaixo */
-          var pad = st ? 26 : 22;
-          var legenda = limpo(l.legenda || l.relato);
-          var leg = legenda ? caber(ctx, legenda, 700, st ? 46 : 38, st ? 34 : 28, largura - 2 * pad, st ? 4 : 3) : { tam: 0, linhas: [] };
-          var lAlt = Math.round(leg.tam * 1.32);
-          var legH = leg.linhas.length ? pad + lAlt * leg.linhas.length : 0;
-          var imgW = largura - 2 * pad;
-          var maxImgH = conteudoFim - topo - 2 * pad - legH;
-          var imgH = Math.min(maxImgH, Math.round(imgW * img.height / img.width));
-          var molduraH = pad + imgH + pad + legH;
+        if (imgs.length) {
+          /* Fotos (até 3) numa moldura branca, com a legenda e um trecho do relato embaixo */
+          var pad = st ? 26 : 22, gap = st ? 14 : 12;
+          var iw = largura - 2 * pad;
+          var legenda = limpo(l.legenda);
+          var relato = limpo(l.relato);
+          if (relato === legenda) relato = '';
+          if (!legenda && !relato) legenda = '';
+          var leg = legenda ? caber(ctx, legenda, 700, st ? 44 : 36, st ? 32 : 28, iw, 2) : { tam: 0, linhas: [] };
+          var lAlt = Math.round(leg.tam * 1.3);
+          var tre = relato ? caber(ctx, relato, 500, st ? 38 : 31, st ? 30 : 26, iw, st ? (leg.linhas.length ? 4 : 5) : (leg.linhas.length ? 3 : 4)) : { tam: 0, linhas: [] };
+          var tAlt = Math.round(tre.tam * 1.42);
+          var textoH = (leg.linhas.length ? pad + lAlt * leg.linhas.length : 0) +
+            (tre.linhas.length ? (leg.linhas.length ? gap : pad) + tAlt * tre.linhas.length : 0);
+          var areaH = conteudoFim - topo - 2 * pad - textoH;
+          var celulas = [], fotosH;
+          if (imgs.length === 1) {
+            fotosH = Math.min(areaH, Math.round(iw * imgs[0].height / imgs[0].width));
+            celulas.push([0, 0, iw, fotosH]);
+          } else if (imgs.length === 2) {
+            var cw2 = (iw - gap) / 2;
+            fotosH = Math.min(areaH, Math.round(cw2 * 1.3));
+            celulas.push([0, 0, cw2, fotosH], [cw2 + gap, 0, cw2, fotosH]);
+          } else {
+            var cw3 = (iw - gap) / 2;
+            var cima = Math.round(Math.min(areaH * 0.6, iw * 0.72));
+            var baixo = Math.round(Math.min(areaH - cima - gap, cw3 * 0.85));
+            fotosH = cima + gap + baixo;
+            celulas.push([0, 0, iw, cima], [0, cima + gap, cw3, baixo], [cw3 + gap, cima + gap, cw3, baixo]);
+          }
+          var molduraH = pad + fotosH + textoH + pad;
           var y0 = topo + Math.max(0, (conteudoFim - topo - molduraH) / 2);
           ctx.save();
           ctx.shadowColor = 'rgba(61, 58, 52, .22)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
           ctx.fillStyle = '#fff'; retangulo(ctx, M, y0, largura, molduraH, 30); ctx.fill();
           ctx.restore();
-          /* imagem recortada para preencher (cover) */
-          var escala = Math.max(imgW / img.width, imgH / img.height);
-          var sw = imgW / escala, sh = imgH / escala;
-          ctx.save();
-          retangulo(ctx, M + pad, y0 + pad, imgW, imgH, 18); ctx.clip();
-          ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, M + pad, y0 + pad, imgW, imgH);
-          ctx.restore();
+          celulas.forEach(function (c, k) {
+            var im = imgs[k], x = M + pad + c[0], y = y0 + pad + c[1], w = c[2], h = c[3];
+            /* recorta para preencher a célula (cover) */
+            var esc = Math.max(w / im.width, h / im.height), sw = w / esc, sh = h / esc;
+            ctx.save();
+            retangulo(ctx, x, y, w, h, 18); ctx.clip();
+            ctx.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h);
+            ctx.restore();
+          });
           if (l.ano) {
+            var c0 = celulas[0];
             ctx.save();
             fonte(ctx, 700, st ? 56 : 46);
             ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
             ctx.shadowColor = 'rgba(255, 120, 0, .9)'; ctx.shadowBlur = 16;
             ctx.fillStyle = '#FF9A2E';
-            ctx.fillText('’' + String(l.ano).slice(-2), M + pad + imgW - 26, y0 + pad + imgH - 24);
+            ctx.fillText('’' + String(l.ano).slice(-2), M + pad + c0[0] + c0[2] - 26, y0 + pad + c0[1] + c0[3] - 24);
             ctx.restore();
           }
+          if (fotos.length > imgs.length && imgs.length === 3) {
+            /* selo "+2 fotos" na última célula */
+            var cu = celulas[2], txt = '+' + (fotos.length - 3) + (fotos.length - 3 === 1 ? ' foto' : ' fotos');
+            fonte(ctx, 700, st ? 34 : 28);
+            var bw = ctx.measureText(txt).width + (st ? 40 : 32), bh = st ? 60 : 50;
+            var bx = M + pad + cu[0] + cu[2] - bw - 16, by = y0 + pad + cu[1] + cu[3] - bh - 16;
+            ctx.fillStyle = 'rgba(20, 16, 12, .7)'; retangulo(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(txt, bx + bw / 2, by + bh / 2 + 1);
+          }
+          var yt = y0 + pad + fotosH;
           if (leg.linhas.length) {
+            yt += pad;
             ctx.fillStyle = TINTA; fonte(ctx, 700, leg.tam);
-            escrever(ctx, leg.linhas, M + pad, y0 + pad + imgH + pad + leg.tam, lAlt);
+            escrever(ctx, leg.linhas, M + pad, yt + leg.tam * 0.9, lAlt);
+            yt += lAlt * leg.linhas.length;
+          }
+          if (tre.linhas.length) {
+            yt += leg.linhas.length ? gap : pad;
+            ctx.fillStyle = CINZA; fonte(ctx, 500, tre.tam);
+            escrever(ctx, tre.linhas, M + pad, yt + tre.tam * 0.9, tAlt);
           }
         } else {
           /* Relato em papel colorido, com as chaves da marca */

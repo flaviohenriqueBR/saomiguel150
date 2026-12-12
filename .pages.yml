@@ -28,9 +28,14 @@ content:
             - name: texto
               label: Só texto
       - name: foto
-        label: Foto
+        label: Foto principal
         type: image
-        description: Só para lembranças do tipo Foto.
+        description: "Só para lembranças do tipo Foto. É a que aparece primeiro, nos cards."
+      - name: fotos
+        label: Mais fotos (opcional)
+        type: image
+        list: true
+        description: "Outras fotos da mesma lembrança. No site, a pessoa passa de uma para outra arrastando para o lado."
       - name: legenda
         label: Legenda da foto
         type: string

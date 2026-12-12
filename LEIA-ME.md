@@ -73,7 +73,9 @@ Depois, no painel, confira **Configurações do site > Contato > Endereço do si
 No painel, abra **Acervo de Memórias**, adicione uma nova e preencha:
 
 - **Tipo:** Foto ou Só texto.
-- **Foto**, **legenda** e **relato**.
+- **Foto principal**, **Mais fotos** (opcional, quantas quiser), **legenda** e **relato**.
+  No site, quem abre a lembrança passa de uma foto para outra arrastando para o lado. O cartão de
+  compartilhar mostra até 3 fotos e um trecho do relato.
 - **Quem enviou**, **sobre quem enviou** (idade, bairro) e **época**.
 - **Palavras-filtro:** uma por linha, palavras ou nomes que aparecem no texto (ex.: feira,
   praça, Frei Damião). Ficam destacados sozinhos, com ou sem acento, e levam a outras

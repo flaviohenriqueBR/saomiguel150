@@ -43,9 +43,9 @@
     }
     caixa.innerHTML = lista.map(function (l, i) {
       var autor = '<p class="previa-autor">' + esc(l.autor || '') + (l.epoca ? ', ' + esc(l.epoca) : '') + '</p>';
-      if (l.tipo === 'foto' && l.foto) {
+      if (l.tipo === 'foto' && SM.fotosDe(l).length) {
         var legenda = textoLimpo(l.legenda || l.relato);
-        return '<a class="previa foto" href="acervo.html"><img src="' + esc(SM.url(l.foto)) + '" alt="' + esc(legenda) + '" loading="lazy">' +
+        return '<a class="previa foto" href="acervo.html"><img src="' + esc(SM.url(SM.fotosDe(l)[0])) + '" alt="' + esc(legenda) + '" loading="lazy">' + SM.seloFotos(SM.fotosDe(l).length) +
           '<div class="previa-corpo"><p class="previa-texto">' + esc(legenda) + '</p>' + autor + '</div></a>';
       }
       return '<a class="previa texto" href="acervo.html" style="--papel:' + PAPEIS[i % PAPEIS.length] + '">' +

@@ -546,8 +546,9 @@
       var quem = l.autor ? '<span class="card-quem">' + esc(l.autor) + '</span>' : '';
       var tema = l.tema ? '<span class="card-tema">' + esc(l.tema) + '</span>' : '';
       var href = '#lembranca/' + encodeURIComponent(l._id);
-      if (l.foto) {
-        return '<a class="card" href="' + href + '"><img src="' + esc(SM.url(l.foto)) + '" alt="" loading="lazy">' +
+      var fotos = SM.fotosDe(l);
+      if (fotos.length) {
+        return '<a class="card" href="' + href + '"><img src="' + esc(SM.url(fotos[0])) + '" alt="" loading="lazy">' + SM.seloFotos(fotos.length) +
           '<span class="card-corpo"><span class="card-titulo">' + esc(trecho(l.legenda || l.relato, 80)) + '</span>' + quem + tema + '</span></a>';
       }
       return '<a class="card cor-' + (i % 5) + '" href="' + href + '"><span class="card-corpo">' +
@@ -561,8 +562,9 @@
     $('[data-inspira-trilho]').innerHTML = poucas.map(function (l, i) {
       var href = '#lembranca/' + encodeURIComponent(l._id);
       var quem = l.autor ? '<span class="mini-quem">' + esc(l.autor.split(' ')[0]) + '</span>' : '';
-      if (l.foto) {
-        return '<a class="mini" href="' + href + '"><img src="' + esc(SM.url(l.foto)) + '" alt="" loading="lazy">' +
+      var fotos = SM.fotosDe(l);
+      if (fotos.length) {
+        return '<a class="mini" href="' + href + '"><img src="' + esc(SM.url(fotos[0])) + '" alt="" loading="lazy">' + SM.seloFotos(fotos.length) +
           '<span class="mini-corpo"><span class="mini-texto">' + esc(trecho(l.legenda || l.relato, 60)) + '</span>' + quem + '</span></a>';
       }
       return '<a class="mini mini-papel cor-' + (i % 5) + '" href="' + href + '"><span class="mini-corpo">' +
@@ -584,8 +586,9 @@
     var l = lista[pos], prox = lista[(pos + 1) % lista.length];
     var sobre = [l.detalhe, l.epoca].filter(Boolean).join(' · ');
     var h = '';
-    if (l.foto) {
-      h += '<figure class="historia-foto" style="margin:0"><img src="' + esc(SM.url(l.foto)) + '" alt="' + esc(l.legenda || 'Foto da lembrança') + '"></figure>' +
+    var fotos = SM.fotosDe(l);
+    if (fotos.length) {
+      h += '<figure class="historia-foto" style="margin:0">' + SM.carrossel(fotos, l.legenda || 'Foto da lembrança') + '</figure>' +
         (l.legenda ? '<p class="historia-legenda">' + esc(limpar(l.legenda)) + '</p>' : '') +
         (l.tema ? '<span class="historia-tema">' + esc(l.tema) + '</span>' : '') +
         (l.relato ? '<p class="historia-texto">' + esc(limpar(l.relato)) + '</p>' : '');
@@ -601,6 +604,7 @@
       botaoEscrever('Escrever minha lembrança') + '</div>';
     if (prox && prox !== l) h += '<a class="link-simples" href="#lembranca/' + encodeURIComponent(prox._id) + '">Ver outra lembrança</a>';
     caixa.innerHTML = h;
+    SM.ligarCarrossel(caixa);
     SM.externos(caixa);
   }
 
@@ -638,7 +642,7 @@
     LUGARES = CFG.lugares || [];
     LEMBRANCAS = (d.lembrancas || []).map(function (l, i) { l._id = idDe(l, i); return l; })
       /* todas as lembranças do Acervo aparecem, menos as marcadas "Esconder do app /memoria" */
-      .filter(function (l) { return l.ocultarApp !== true && l.app !== false && (l.relato || l.foto); }).reverse();
+      .filter(function (l) { return l.ocultarApp !== true && l.app !== false && (l.relato || SM.fotosDe(l).length); }).reverse();
     montarInicio();
     montarFormulario();
     $('[data-qtd-perguntas]').textContent = 'Responda e veja as outras';

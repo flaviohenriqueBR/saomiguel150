@@ -188,7 +188,7 @@
       i: i,
       id: idDe(l),
       dado: l,
-      tipo: (l.tipo === 'foto' && l.foto) ? 'foto' : 'texto',
+      tipo: (l.tipo === 'foto' && SM.fotosDe(l).length) ? 'foto' : 'texto',
       legendaHtml: legendaHtml,
       relatoHtml: relatoHtml,
       legenda: textoLimpo(l.legenda),
@@ -303,9 +303,10 @@
     var l = it.dado;
     if (it.tipo === 'foto') {
       var carimbo = l.ano ? '<span class="carimbo" aria-hidden="true">\u2019' + esc(String(l.ano).slice(-2)) + '</span>' : '';
+      var fotos = SM.fotosDe(l);
       return '<article class="lembranca lembranca-foto nova" data-id="' + esc(it.id) + '">' +
         '<button type="button" class="foto-botao" data-abrir="' + it.i + '" aria-label="Ampliar foto' + (it.legenda ? ': ' + esc(it.legenda) : '') + '">' +
-        '<img src="' + esc(SM.url(l.foto)) + '" alt="' + esc(it.legenda || 'Foto enviada por ' + (l.autor || 'participante')) + '" loading="lazy">' + carimbo + '</button>' +
+        '<img src="' + esc(SM.url(fotos[0])) + '" alt="' + esc(it.legenda || 'Foto enviada por ' + (l.autor || 'participante')) + '" loading="lazy">' + carimbo + SM.seloFotos(fotos.length) + '</button>' +
         '<div class="lembranca-corpo">' +
         (it.legendaHtml ? '<p class="lembranca-legenda">' + it.legendaHtml + '</p>' : '') +
         (it.relatoHtml ? '<p class="lembranca-relato">' + it.relatoHtml + '</p>' : '') +
@@ -453,9 +454,9 @@
     var it = visorLista[visorAtual];
     if (!it) return;
     var l = it.dado;
-    var img = visor.querySelector('[data-visor-img]');
-    img.src = SM.url(l.foto);
-    img.alt = it.legenda || 'Foto enviada por ' + (l.autor || 'participante');
+    var caixaFoto = visor.querySelector('[data-visor-foto]');
+    caixaFoto.innerHTML = SM.carrossel(SM.fotosDe(l), it.legenda || 'Foto enviada por ' + (l.autor || 'participante'));
+    SM.ligarCarrossel(caixaFoto);
     visor.querySelector('[data-visor-texto]').innerHTML =
       (it.legendaHtml ? '<p class="lembranca-legenda">' + it.legendaHtml + '</p>' : '') +
       (it.relatoHtml ? '<p class="lembranca-relato">' + it.relatoHtml + '</p>' : '');
@@ -467,7 +468,7 @@
       : '';
     visor.querySelector('[data-visor-autoria]').innerHTML = htmlAutoria(l) + htmlAcoes(it);
     var contador = visor.querySelector('[data-visor-contador]');
-    contador.textContent = visorLista.length > 1 ? (visorAtual + 1) + ' de ' + visorLista.length + ' fotos' : '';
+    contador.textContent = visorLista.length > 1 ? (visorAtual + 1) + ' de ' + visorLista.length + ' lembranças' : '';
     visor.querySelector('[data-visor-ant]').disabled = visorLista.length < 2;
     visor.querySelector('[data-visor-prox]').disabled = visorLista.length < 2;
   }
@@ -488,6 +489,7 @@
       if (palavra) { visor.close(); escolherPalavra(palavra.getAttribute('data-palavra'), true); }
     });
     visor.addEventListener('keydown', function (e) {
+      if (e.target.closest && e.target.closest('.carrossel-trilho')) return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); moverVisor(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); moverVisor(1); }
     });

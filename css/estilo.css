@@ -790,3 +790,18 @@ button { font: inherit; color: inherit; }
 @keyframes convite-subir { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .convite[open] { animation: none; } }
 .convite h2:focus { outline: none; }
+
+/* ---------- Várias fotos numa lembrança: carrossel e selo ---------- */
+.carrossel { position: relative; width: 100%; }
+.carrossel-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carrossel-trilho::-webkit-scrollbar { display: none; }
+.carrossel-trilho > img { flex: 0 0 100%; width: 100%; scroll-snap-align: center; object-fit: contain; }
+.carrossel-conta { position: absolute; top: .7rem; left: .7rem; padding: .15rem .6rem; border-radius: 999px; background: rgba(20, 16, 12, .6); color: #fff; font-size: .78rem; font-weight: 600; }
+.carrossel-pontos { display: flex; justify-content: center; gap: .45rem; padding: .6rem 0; }
+.carrossel-pontos button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(128, 120, 110, .45); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+.carrossel-pontos button[aria-current="true"] { background: #B02E26; transform: scale(1.25); }
+.fotos-qtd { position: absolute; top: .55rem; right: .55rem; z-index: 2; display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(20, 16, 12, .62); color: #fff; font-size: .78rem; font-weight: 600; line-height: 1.6; }
+.fotos-qtd svg { width: 14px; height: 14px; }
+.visor-foto .carrossel-trilho > img { max-height: 72vh; }
+.visor-foto .carrossel-pontos button { background: rgba(255, 255, 255, .45); }
+.visor-foto .carrossel-pontos button[aria-current="true"] { background: #fff; }
