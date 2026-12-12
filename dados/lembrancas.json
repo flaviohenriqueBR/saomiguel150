@@ -124,5 +124,29 @@
     ],
     "ocultarApp": false,
     "id": "f82003fd-a6a8-4dd0-9ac0-586916ada4e8"
+  },
+  {
+    "tipo": "texto",
+    "relato": "Todo final de semana, eu e minhas amigas íamos todas para Babilônia nos divertir. Era o lugar onde a gente dançava, começava novas amizades e sempre encontrava nossos paqueras por lá. Foi um tempo maravilhoso, com muitas lembranças boas...",
+    "autor": "Maria C. S. Alves",
+    "palavras": [
+      "Babilônia"
+    ],
+    "tema": "Babilônia",
+    "ocultarApp": false,
+    "id": "a83286ab-ac51-4816-8f0a-75b22315bab7"
+  },
+  {
+    "tipo": "texto",
+    "relato": "Uma lembrança muito boa é da Praça 7 de Setembro, onde sempre ia com as amigas. Ficávamos andando, conversando, brincando e, assim, nos divertíamos com tudo tão simples.\n\nTinha a cigarreira de seu Zé Lipson, onde comprávamos balinhas e revistas. Assim eram nossas noites de diversão! Não podemos esquecer da televisão que tinha no meio da praça. Enquanto o carro que nos levava para a faculdade em Pau dos Ferros não chegava, a gente ficava ali assistindo a um pouco do capítulo da novela.\n\nUm tempo bom, que nos traz muitas recordações boas e valiosas.\n\nNossa querida São Miguel, que amo...",
+    "autor": "Maria C. S. Alves",
+    "palavras": [
+      "Praça",
+      "Zé Lipson",
+      "cigarreira"
+    ],
+    "tema": "Praça",
+    "ocultarApp": false,
+    "id": "f601d867-debe-4e72-b6e9-43e339861f12"
   }
 ]
