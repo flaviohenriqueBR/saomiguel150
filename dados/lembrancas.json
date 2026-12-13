@@ -168,5 +168,24 @@
     ],
     "ocultarApp": false,
     "id": "cc94e4a6-d3bf-407a-bfa9-47e991c9ce85"
+  },
+  {
+    "tipo": "foto",
+    "foto": "/midia/katia2.jpeg",
+    "fotos": [
+      "/midia/katia3.jpeg",
+      "/midia/katia1.jpeg"
+    ],
+    "legenda": "bloco Xero de Mel",
+    "relato": "A Babilônia \nO varandão \nO xero de mel inesquecível\nA palhoça de Cézar",
+    "autor": "Katia",
+    "palavras": [
+      "xero de mel",
+      "varandão",
+      "palhoça",
+      "Babilônia"
+    ],
+    "ocultarApp": false,
+    "id": "f92001e1-e970-4b4f-ac5b-b45208ce554c"
   }
 ]
